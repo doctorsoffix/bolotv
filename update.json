@@ -1,9 +1,9 @@
 {
-  "versionCode": 25,
-  "versionName": "1.6.0",
-  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.0/bolotv.apk",
-  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=25",
-  "size": 12266614,
-  "sha256": "7e10a91bef7a9d4c7036be85cdd35efcc995ffa0bfaf8c0ddea24f662bda465a",
-  "notes": "Neu in 1.6.0:\n• Benutzer bekommen einen Namen (z. B. Max oder Moritz)\n• Speedtest in den Einstellungen – Ping, Download und Upload mit Smiley-Bewertung\n• Nachfrage beim Beenden: „Möchtest du die App verlassen?“\n• Größere und besser lesbare Filmbeschreibung\n• Nutzungsbedingungen: jeder Benutzer bestätigt sie einmal"
+  "versionCode": 26,
+  "versionName": "1.6.1",
+  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.1/bolotv.apk",
+  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=26",
+  "size": 14686531,
+  "sha256": "bfe9f9f09166386418c0c3bbf23d5a2d08cabe62b092f6a063d0533a07adf723",
+  "notes": "Neu in 1.6.1:\n• Neue Einstellungen mit Kacheln und Unterseiten\n• VPN (WireGuard): einrichten am Fernseher – per QR-Code mit dem Handy oder von Hand; nur Bolo TV läuft über das VPN\n• Speedtest misst jetzt auch über das VPN, mit Ersatz-Messserver\n• Benutzer und Einstellungen werden auf dem Gerät gesichert und nach dem Löschen der App-Daten automatisch zurückgeholt\n• Markierte Einträge sind besser lesbar\n• Bessere Fehlersuche für deinen Anbieter, wenn es ruckelt"
 }
