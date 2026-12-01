@@ -1,9 +1,9 @@
 {
-  "versionCode": 24,
-  "versionName": "1.5.9",
-  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.5.9/bolotv.apk",
-  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=24",
-  "size": 12204370,
-  "sha256": "4ee7edc1307d049684a9901f53d03f3b4405e8bffde46c42845b3fccfafb1b88",
-  "notes": "Neu in 1.5.9:\n• Scrollbalken in allen Listen (wie auf iPhone/iPad) – zeigt beim Blättern, wo du in der Liste bist, und blendet danach aus\n• Mehrfachansicht: beim Öffnen wählst du, ob 2 oder 4 Sender gleichzeitig laufen"
+  "versionCode": 25,
+  "versionName": "1.6.0",
+  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.0/bolotv.apk",
+  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=25",
+  "size": 12266614,
+  "sha256": "7e10a91bef7a9d4c7036be85cdd35efcc995ffa0bfaf8c0ddea24f662bda465a",
+  "notes": "Neu in 1.6.0:\n• Benutzer bekommen einen Namen (z. B. Max oder Moritz)\n• Speedtest in den Einstellungen – Ping, Download und Upload mit Smiley-Bewertung\n• Nachfrage beim Beenden: „Möchtest du die App verlassen?“\n• Größere und besser lesbare Filmbeschreibung\n• Nutzungsbedingungen: jeder Benutzer bestätigt sie einmal"
 }
