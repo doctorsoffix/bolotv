@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bolo TV · VPN</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #0b1220; --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.12); --text: #f5f7fa; --dim: #8d97a8;
+    --blue: linear-gradient(135deg, #2f80ed, #00c6ff); --green: #2fd17a; --red: #ff5a5f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text); background: radial-gradient(120% 80% at 0% 0%, #123a6b 0%, var(--bg) 55%) fixed; padding: 20px 16px 40px; }
+  main { max-width: 560px; margin: 0 auto; }
+  header { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+  header img { width: 48px; height: 48px; border-radius: 12px; }
+  h1 { font-size: 22px; margin: 0; } header p { margin: 2px 0 0; color: var(--dim); font-size: 13px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  p.hint { color: var(--dim); font-size: 14px; margin: 0 0 12px; }
+  textarea { width: 100%; min-height: 190px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.3);
+    color: var(--text); padding: 12px; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+  button { width: 100%; min-height: 50px; margin-top: 10px; border: 0; border-radius: 14px; font-size: 16px; font-weight: 700;
+    color: #fff; background: var(--blue); }
+  button.ghost { background: rgba(255,255,255,.1); }
+  button:disabled { opacity: .5; }
+  #state { margin-top: 14px; font-weight: 600; text-align: center; min-height: 1.4em; }
+  #state.ok { color: var(--green); } #state.bad { color: var(--red); }
+  footer { text-align: center; color: var(--dim); font-size: 12px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><div><h1 id="title"></h1><p id="sub"></p></div></header>
+  <section class="card">
+    <p class="hint" id="intro"></p>
+    <input type="file" id="file" accept=".conf,text/plain" hidden>
+    <button class="ghost" id="pick"></button>
+    <textarea id="conf" spellcheck="false" autocapitalize="off" autocomplete="off"
+      placeholder="[Interface]&#10;PrivateKey = …&#10;Address = …&#10;DNS = …&#10;&#10;[Peer]&#10;PublicKey = …&#10;Endpoint = …&#10;AllowedIPs = 0.0.0.0/0"></textarea>
+    <button id="send"></button>
+    <div id="state"></div>
+  </section>
+  <footer>Bolo TV · created by JDG TechLabs SRL</footer>
+</main>
+<script>
+"use strict";
+// Gegenstück: VpnSetupActivity in der App. Der Schlüssel steht nur im Teil hinter "#" – der geht nie an einen Server.
+const T = {
+  de: ["VPN für Bolo TV", "Einrichtung am Fernseher", "Wähle die WireGuard-Datei (.conf) deines VPN-Anbieters oder füge ihren Text ein. Die Daten gehen verschlüsselt direkt an deinen Fernseher.", "WireGuard-Datei wählen", "An den Fernseher senden", "Wird gesendet …", "Gesendet – warte auf den Fernseher …", "Das ist keine WireGuard-Datei ([Interface], [Peer] und PrivateKey fehlen).", "Dieser Link ist unvollständig. Bitte den QR-Code am Fernseher neu scannen.", "Senden fehlgeschlagen – Internet prüfen und nochmal versuchen.", "Keine Antwort vom Fernseher. Ist der VPN-Bildschirm noch offen?"],
+  en: ["VPN for Bolo TV", "Setup on the TV", "Choose the WireGuard file (.conf) from your VPN provider or paste its text. The data goes encrypted straight to your TV.", "Choose WireGuard file", "Send to TV", "Sending …", "Sent – waiting for the TV …", "This is not a WireGuard file ([Interface], [Peer] and PrivateKey missing).", "This link is incomplete. Please scan the QR code on the TV again.", "Sending failed – check the internet and try again.", "No answer from the TV. Is the VPN screen still open?"],
+  ro: ["VPN pentru Bolo TV", "Configurare pe televizor", "Alege fișierul WireGuard (.conf) de la furnizorul VPN sau lipește textul. Datele merg criptat direct la televizorul tău.", "Alege fișierul WireGuard", "Trimite la televizor", "Se trimite …", "Trimis – aștept televizorul …", "Acesta nu este un fișier WireGuard (lipsesc [Interface], [Peer] și PrivateKey).", "Linkul este incomplet. Scanează din nou codul QR de pe televizor.", "Trimiterea a eșuat – verifică internetul și încearcă din nou.", "Niciun răspuns de la televizor. Ecranul VPN mai este deschis?"],
+  es: ["VPN para Bolo TV", "Configuración en el televisor", "Elige el archivo WireGuard (.conf) de tu proveedor VPN o pega su texto. Los datos van cifrados directamente a tu televisor.", "Elegir archivo WireGuard", "Enviar al televisor", "Enviando …", "Enviado – esperando al televisor …", "No es un archivo WireGuard (faltan [Interface], [Peer] y PrivateKey).", "El enlace está incompleto. Escanea de nuevo el código QR del televisor.", "Error al enviar – revisa internet e inténtalo de nuevo.", "Sin respuesta del televisor. ¿Sigue abierta la pantalla de VPN?"],
+  fr: ["VPN pour Bolo TV", "Configuration sur la TV", "Choisis le fichier WireGuard (.conf) de ton fournisseur VPN ou colle son texte. Les données vont chiffrées directement à ta TV.", "Choisir le fichier WireGuard", "Envoyer à la TV", "Envoi …", "Envoyé – en attente de la TV …", "Ce n’est pas un fichier WireGuard ([Interface], [Peer] et PrivateKey manquent).", "Ce lien est incomplet. Scanne à nouveau le code QR de la TV.", "Échec de l’envoi – vérifie internet et réessaie.", "Pas de réponse de la TV. L’écran VPN est-il encore ouvert ?"],
+  it: ["VPN per Bolo TV", "Configurazione sulla TV", "Scegli il file WireGuard (.conf) del tuo fornitore VPN o incolla il testo. I dati arrivano cifrati direttamente alla tua TV.", "Scegli file WireGuard", "Invia alla TV", "Invio …", "Inviato – in attesa della TV …", "Non è un file WireGuard (mancano [Interface], [Peer] e PrivateKey).", "Il link è incompleto. Scansiona di nuovo il codice QR sulla TV.", "Invio non riuscito – controlla internet e riprova.", "Nessuna risposta dalla TV. La schermata VPN è ancora aperta?"],
+  pl: ["VPN dla Bolo TV", "Konfiguracja na telewizorze", "Wybierz plik WireGuard (.conf) od dostawcy VPN albo wklej jego tekst. Dane trafią zaszyfrowane prosto do telewizora.", "Wybierz plik WireGuard", "Wyślij do telewizora", "Wysyłanie …", "Wysłano – czekam na telewizor …", "To nie jest plik WireGuard (brak [Interface], [Peer] i PrivateKey).", "Link jest niekompletny. Zeskanuj ponownie kod QR z telewizora.", "Wysyłanie nie powiodło się – sprawdź internet i spróbuj ponownie.", "Brak odpowiedzi telewizora. Czy ekran VPN jest nadal otwarty?"],
+  ru: ["VPN для Bolo TV", "Настройка на телевизоре", "Выбери файл WireGuard (.conf) от VPN-провайдера или вставь его текст. Данные зашифрованно уйдут прямо на телевизор.", "Выбрать файл WireGuard", "Отправить на телевизор", "Отправка …", "Отправлено – жду телевизор …", "Это не файл WireGuard (нет [Interface], [Peer] и PrivateKey).", "Ссылка неполная. Отсканируй QR-код на телевизоре ещё раз.", "Не удалось отправить – проверь интернет и попробуй снова.", "Телевизор не отвечает. Экран VPN ещё открыт?"],
+  tr: ["Bolo TV için VPN", "Televizyonda kurulum", "VPN sağlayıcının WireGuard dosyasını (.conf) seç ya da metnini yapıştır. Bilgiler şifreli olarak doğrudan televizyonuna gider.", "WireGuard dosyası seç", "Televizyona gönder", "Gönderiliyor …", "Gönderildi – televizyon bekleniyor …", "Bu bir WireGuard dosyası değil ([Interface], [Peer] ve PrivateKey eksik).", "Bağlantı eksik. Lütfen televizyondaki QR kodunu yeniden tara.", "Gönderilemedi – interneti kontrol edip tekrar dene.", "Televizyondan yanıt yok. VPN ekranı hâlâ açık mı?"],
+};
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.hash.slice(1));
+const lang = (params.get("l") || navigator.language || "de").slice(0, 2);
+const s = T[lang] || T.en;
+document.documentElement.lang = T[lang] ? lang : "en";
+[["title", 0], ["sub", 1], ["intro", 2], ["pick", 3], ["send", 4]].forEach(([id, i]) => $(id).textContent = s[i]);
+const state = (text, cls) => { $("state").textContent = text; $("state").className = cls || ""; };
+
+const topic = params.get("t") || "";
+const keyRaw = (() => { try { return Uint8Array.from(atob((params.get("k") || "").replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)); } catch (e) { return new Uint8Array(0); } })();
+const linkOk = /^bolotv-vpn-[0-9a-f]{24}$/.test(topic) && keyRaw.length === 32;
+if (!linkOk) { state(s[8], "bad"); $("send").disabled = true; $("pick").disabled = true; }
+
+const b64 = b => { let r = ""; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+let key = null;
+async function aes() { return key || (key = await crypto.subtle.importKey("raw", keyRaw, "AES-GCM", false, ["encrypt", "decrypt"])); }
+
+$("pick").onclick = () => $("file").click();
+$("file").onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { $("conf").value = String(rd.result).trim(); state(""); };
+  rd.readAsText(f);
+};
+
+let answered = false;
+$("send").onclick = async () => {
+  const conf = $("conf").value.trim();
+  if (!/\[Interface\]/i.test(conf) || !/\[Peer\]/i.test(conf) || !/PrivateKey/i.test(conf)) { state(s[7], "bad"); return; }
+  $("send").disabled = true;
+  state(s[5]);
+  try {
+    // Antwort des Fernsehers mithören (nur ab jetzt).
+    const es = new EventSource("https://ntfy.sh/" + topic + "-r/sse");
+    es.onmessage = async ev => {
+      try {
+        const m = JSON.parse(ev.data);
+        if (m.event !== "message") return;
+        const env = JSON.parse(m.message);
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(env.iv) }, await aes(), unb64(env.d));
+        const r = JSON.parse(new TextDecoder().decode(plain));
+        answered = true;
+        state((r.ok ? "✓ " : "✕ ") + r.msg, r.ok ? "ok" : "bad");
+        if (!r.ok) $("send").disabled = false;
+        es.close();
+      } catch (err) { /* fremde Nachricht */ }
+    };
+    await new Promise(r => setTimeout(r, 600));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(), new TextEncoder().encode(JSON.stringify({ conf }))));
+    const res = await fetch("https://ntfy.sh/" + topic, { method: "POST", body: JSON.stringify({ v: 1, iv: b64(iv), d: b64(data) }) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    state(s[6]);
+    setTimeout(() => { if (!answered) { state(s[10], "bad"); $("send").disabled = false; } }, 20000);
+  } catch (e) {
+    state(s[9], "bad");
+    $("send").disabled = false;
+  }
+};
+</script>
+</body>
+</html>
