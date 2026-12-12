@@ -1,9 +1,9 @@
 {
-  "versionCode": 26,
-  "versionName": "1.6.1",
-  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.1/bolotv.apk",
-  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=26",
-  "size": 14686531,
-  "sha256": "bfe9f9f09166386418c0c3bbf23d5a2d08cabe62b092f6a063d0533a07adf723",
-  "notes": "Neu in 1.6.1:\n• Neue Einstellungen mit Kacheln und Unterseiten\n• VPN (WireGuard): einrichten am Fernseher – per QR-Code mit dem Handy oder von Hand; nur Bolo TV läuft über das VPN\n• Speedtest misst jetzt auch über das VPN, mit Ersatz-Messserver\n• Benutzer und Einstellungen werden auf dem Gerät gesichert und nach dem Löschen der App-Daten automatisch zurückgeholt\n• Markierte Einträge sind besser lesbar\n• Bessere Fehlersuche für deinen Anbieter, wenn es ruckelt"
+  "versionCode": 27,
+  "versionName": "1.6.2",
+  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.2/bolotv.apk",
+  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=27",
+  "size": 14686555,
+  "sha256": "330ef8faef286eeb2eac4a3af9f53b2b7a5c8560bf1688f599c5e53f6a5a1153",
+  "notes": "Philips/MediaTek-Fernseher: Vollbild bleibt nach vielem Umschalten nicht mehr schwarz"
 }
