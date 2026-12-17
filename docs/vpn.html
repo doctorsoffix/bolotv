@@ -109,7 +109,7 @@ $("send").onclick = async () => {
     await new Promise(r => setTimeout(r, 600));
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(), new TextEncoder().encode(JSON.stringify({ conf }))));
-    const res = await fetch("https://ntfy.sh/" + topic, { method: "POST", body: JSON.stringify({ v: 1, iv: b64(iv), d: b64(data) }) });
+    const res = await fetch("https://bolotv-relay.bolotv.workers.dev/" + topic, { method: "POST", body: JSON.stringify({ v: 1, iv: b64(iv), d: b64(data) }) });
     if (!res.ok) throw new Error("HTTP " + res.status);
     state(s[6]);
     setTimeout(() => { if (!answered) { state(s[10], "bad"); $("send").disabled = false; } }, 20000);

@@ -247,6 +247,9 @@
 <script>
 "use strict";
 const NTFY = "https://ntfy.sh/";
+// ntfy.sh nimmt seit Dez. 2026 keine Nachrichten von Webseiten mehr an (HTTP 403) → Senden über die eigene
+// Weiterleitung (Cloudflare Worker, Quelltext in relay/), Empfangen weiter direkt bei ntfy.sh.
+const RELAY = "https://bolotv-relay.bolotv.workers.dev/";
 const REPO = "doctorsoffix/bolotv";
 const CONFIG_PATH = "config.json";
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -389,7 +392,7 @@ function renderInfo(r) {
 
 async function send(cmd, quiet) {
   if (!current) { toast("Erst ein Gerät auswählen"); show("devices"); return false; }
-  const r = await fetch(NTFY + current.topic, { method: "POST", body: await encrypt(current.key, cmd) });
+  const r = await fetch(RELAY + current.topic, { method: "POST", body: await encrypt(current.key, cmd) });
   if (!r.ok) { log("Senden fehlgeschlagen: HTTP " + r.status, "bad"); toast("Senden fehlgeschlagen"); return false; }
   if (!quiet) { log(`Gesendet an ${current.name}: ${cmd.cmd}`); toast("Gesendet ✓"); }
   return true;
@@ -408,7 +411,7 @@ function untilDay(r) {
 }
 
 async function sendTo(dev, cmd) {
-  const r = await fetch(NTFY + dev.topic, { method: "POST", body: await encrypt(dev.key, cmd) });
+  const r = await fetch(RELAY + dev.topic, { method: "POST", body: await encrypt(dev.key, cmd) });
   return r.ok;
 }
 
