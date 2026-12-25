@@ -1,9 +1,9 @@
 {
-  "versionCode": 27,
-  "versionName": "1.6.2",
-  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.2/bolotv.apk",
-  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=27",
-  "size": 14686555,
-  "sha256": "330ef8faef286eeb2eac4a3af9f53b2b7a5c8560bf1688f599c5e53f6a5a1153",
-  "notes": "Philips/MediaTek-Fernseher: Vollbild bleibt nach vielem Umschalten nicht mehr schwarz"
+  "versionCode": 28,
+  "versionName": "1.6.3",
+  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.3/bolotv.apk",
+  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=28",
+  "size": 14695147,
+  "sha256": "9fdee80a31c41b8983ad7b769cf46d35eb82c83dcdbad64635e96837cb5e935e",
+  "notes": "RO: Culori greșite sau albastre pe Fire TV Stick 4K Max (gen. 1): problema este cauzată de o actualizare Amazon Fire OS (7.7.1.3, decembrie 2026), nu de Bolo TV. Această versiune ocolește problema automat pe acest model. Pe alte dispozitive: Setări → Redare → „Afișare video alternativă”. Previzualizarea mică poate avea în continuare culori greșite până când Amazon repară eroarea. Nou: decodare software (opțional).\n\nDE: Falsche oder bläuliche Farben auf dem Fire TV Stick 4K Max (1. Gen.): Ursache ist ein Update von Amazon (Fire OS 7.7.1.3, Dezember 2026), nicht Bolo TV. Diese Version umgeht den Fehler auf diesem Modell automatisch. Auf anderen Geräten: Einstellungen → Wiedergabe → „Alternative Bildausgabe“. Die kleine Vorschau kann falsche Farben zeigen, bis Amazon den Fehler behebt. Neu: Software-Dekodierung (optional)."
 }
