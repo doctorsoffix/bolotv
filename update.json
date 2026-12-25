@@ -1,9 +1,9 @@
 {
-  "versionCode": 29,
-  "versionName": "1.6.4",
-  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.4/bolotv.apk",
-  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=29",
-  "size": 15158329,
-  "sha256": "ab68435511fdfe77bafbbe1e21548eec983eefbaa8ece860269145ddc80451ec",
-  "notes": "RO: 🎄 Crăciun fericit! Până pe 15 ianuarie ninge în Bolo TV, iar logoul poartă căciuliță.\n\nNou: subtitrări pentru filme și seriale. În timpul filmului apasă tasta Meniu (☰) → „Caută subtitrări”. Dacă nu se potrivesc: „Sincronizează automat” (ascultă filmul aproximativ 2–3 minute) sau alege replica potrivită. Pentru mai multe descărcări pe zi: cont gratuit pe opensubtitles.com, introdus în Setări → Redare.\n\nDE: 🎄 Frohe Weihnachten! Bis zum 15. Januar schneit es in Bolo TV, und das Logo trägt eine Mütze.\n\nNeu: Untertitel für Filme und Serien. Im Film die Menü-Taste (☰) drücken → „Untertitel suchen“. Passen sie nicht: „Automatisch anpassen“ (hört etwa 2–3 Minuten mit) oder den passenden Satz wählen. Für mehr Downloads am Tag: kostenloses Konto auf opensubtitles.com, einzutragen unter Einstellungen → Wiedergabe."
+  "versionCode": 30,
+  "versionName": "1.6.5",
+  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.5/bolotv.apk",
+  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=30",
+  "size": 15163770,
+  "sha256": "57099f396e3dcbb7ed3cf538e53383edb68c36e061cb20ebf6c4a4bdaed0981f",
+  "notes": "RO: Asistență la distanță nouă și mai fiabilă: conexiunea trece acum criptat prin serverul propriu (admin.jdgtechlab.com). Când soliciți ajutor, furnizorul poate configura aparatul, poate trimite o listă M3U și poate vedea jurnalul tehnic al aplicației pentru depanare. O poți dezactiva oricând: Setări → Asistență la distanță.\n\nDE: Neue, zuverlässigere Fernwartung: Die Verbindung läuft jetzt verschlüsselt über unseren eigenen Server (admin.jdgtechlab.com). Wenn du Hilfe brauchst, kann dein Anbieter das Gerät einrichten, eine M3U-Liste schicken und zur Fehlersuche das technische Protokoll der App ansehen. Jederzeit abschaltbar: Einstellungen → Fernwartung."
 }
