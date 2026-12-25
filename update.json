@@ -1,9 +1,9 @@
 {
-  "versionCode": 30,
-  "versionName": "1.6.5",
-  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.5/bolotv.apk",
-  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=30",
-  "size": 15163770,
-  "sha256": "57099f396e3dcbb7ed3cf538e53383edb68c36e061cb20ebf6c4a4bdaed0981f",
-  "notes": "RO: Asistență la distanță nouă și mai fiabilă: conexiunea trece acum criptat prin serverul propriu (admin.jdgtechlab.com). Când soliciți ajutor, furnizorul poate configura aparatul, poate trimite o listă M3U și poate vedea jurnalul tehnic al aplicației pentru depanare. O poți dezactiva oricând: Setări → Asistență la distanță.\n\nDE: Neue, zuverlässigere Fernwartung: Die Verbindung läuft jetzt verschlüsselt über unseren eigenen Server (admin.jdgtechlab.com). Wenn du Hilfe brauchst, kann dein Anbieter das Gerät einrichten, eine M3U-Liste schicken und zur Fehlersuche das technische Protokoll der App ansehen. Jederzeit abschaltbar: Einstellungen → Fernwartung."
+  "versionCode": 31,
+  "versionName": "1.6.6",
+  "apk": "https://github.com/doctorsoffix/bolotv/releases/download/v1.6.6/bolotv.apk",
+  "apkMirror": "https://doctorsoffix.github.io/bolotv/bolotv.apk?v=31",
+  "size": 15168636,
+  "sha256": "df19280c9cf38a41d592244bcabd51cd457f51df467e0784af72152d2bce0824",
+  "notes": "🎁 RO: Cadou de Crăciun pentru toți: căutarea a fost corectată! Rezultatele apar mult mai repede, iar cele mai potrivite sunt primele. Găsești ce cauți și cu mici greșeli de scriere, fără diacritice sau fără spații (protv = PRO TV).\n\n🎁 DE: Weihnachtsgeschenk für alle: Die Suche wurde korrigiert! Treffer erscheinen viel schneller, die besten stehen oben. Auch mit kleinen Tippfehlern, ohne Akzente oder ohne Leerzeichen (protv = PRO TV) findest du, was du suchst."
 }
